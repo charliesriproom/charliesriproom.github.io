@@ -655,7 +655,7 @@ window.addEventListener("hashchange", function(){ userRouted = true; });
 });
 </script>
 
-<div id="pwa-install" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0c1a11;border:1px solid rgba(88,224,150,.4);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5);font-family:Archivo,system-ui,sans-serif">
+<div id="pwa-install" hidden style="display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#0c1a11;border:1px solid rgba(88,224,150,.4);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 30px rgba(0,0,0,.5);font-family:Archivo,system-ui,sans-serif">
 <img src="icons/icon-192.png" alt="" width="40" height="40" style="border-radius:9px">
 <div style="flex:1;color:#ecf6ee;font-size:14px"><b>Get the Rip Room app</b><br><span style="color:#a7bfae">Install for one-tap browsing.</span></div>
 <button id="pwa-install-btn" style="background:#2fe07a;color:#04140a;border:0;border-radius:10px;padding:10px 14px;font-weight:800">Install</button>
@@ -664,9 +664,15 @@ window.addEventListener("hashchange", function(){ userRouted = true; });
 <script>
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 let deferredPrompt=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('pwa-install');if(b)b.hidden=false});
-document.getElementById('pwa-install-btn')?.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('pwa-install').hidden=true});
-document.getElementById('pwa-install-x')?.addEventListener('click',()=>document.getElementById('pwa-install').hidden=true);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('pwa-install');if(b){b.hidden=false;b.style.display='flex'}});
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone){const b=document.getElementById('pwa-install');b.hidden=false;b.style.display='flex';
+ if(isIOS){document.querySelector('#pwa-install span').textContent='Tap Share, then Add to Home Screen.';document.getElementById('pwa-install-btn').textContent='How';}}
+document.getElementById('pwa-install-btn')?.addEventListener('click',async()=>{
+ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById('pwa-install').style.display='none';return}
+ alert(isIOS?'To install: tap the Share button in Safari, then Add to Home Screen.':'To install: open your browser menu (⋮) and choose Install app or Add to Home Screen. If you do not see it, refresh once and try again.');});
+document.getElementById('pwa-install-x')?.addEventListener('click',()=>document.getElementById('pwa-install').style.display='none');
 </script>
 </body>
 </html>
