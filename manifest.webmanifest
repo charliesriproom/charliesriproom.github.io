@@ -1,0 +1,16 @@
+{
+  "name": "Charlie's Rip Room",
+  "short_name": "Rip Room",
+  "description": "Pokémon singles in San Antonio. Browse 232 cards by batch number.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060d09",
+  "theme_color": "#060d09",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
